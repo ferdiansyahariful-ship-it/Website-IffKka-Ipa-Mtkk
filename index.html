@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f3f1">
+<meta name="description" content="AEROSCAN membantu memantau cuaca, kualitas udara, dan mempelajari homeostasis tubuh manusia.">
+<title>AEROSCAN | Air Quality Monitoring</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<a class="skip-link" href="#home">Lewati ke konten utama</a>
+
+<!-- SPLASH SCREEN -->
+
+<main class="splash" id="splash">
+
+  <div class="splash-grid"></div>
+
+  <section class="center-stage">
+
+    <!-- Cincin orbit putih dan merah yang mengelilingi logo -->
+    <div class="scan-ring ring-a" aria-hidden="true"></div>
+    <div class="scan-ring ring-b" aria-hidden="true"></div>
+    <div class="energy-burst" aria-hidden="true"></div>
+
+    <div class="logo-wrap" id="logoWrap">
+      <div class="logo-shadow" aria-hidden="true"></div>
+      <svg class="brand-logo" viewBox="0 0 240 260">
+        <path d="M120 13 211 47 199 157 120 239 41 157 29 47Z"
+          fill="none" stroke="#f4f5f7" stroke-width="9"
+          stroke-linejoin="round"/>
+
+        <path d="M120 13 211 47 199 157 120 239 120 13Z"
+          fill="none" stroke="#e51b35" stroke-width="5"
+          stroke-linejoin="round"/>
+
+        <path d="M75 147c4-45 38-76 91-80-3 48-32 83-77 88 20-20 39-39 61-59-32 18-54 34-75 51Z"
+          fill="#f5f6f8"/>
+
+        <path d="M88 148c20-23 39-39 62-52"
+          fill="none" stroke="#d71932" stroke-width="5"
+          stroke-linecap="round"/>
+
+        <path d="M58 177c23 11 42 11 62 2 19-8 35-8 61 2"
+          fill="none" stroke="#f5f6f8" stroke-width="6"
+          stroke-linecap="round"/>
+
+        <path d="M76 194c18 7 31 7 44 1 13-6 27-6 43 0"
+          fill="none" stroke="#ed1b35" stroke-width="5"
+          stroke-linecap="round"/>
+
+        <g fill="#ed1b35">
+          <rect x="158" y="112" width="8" height="22" rx="2"/>
+          <rect x="172" y="101" width="8" height="33" rx="2"/>
+          <rect x="186" y="88" width="8" height="46" rx="2"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Dua objek kongruen yang saling bercermin pada tahap refleksi -->
+    <div class="reflection-demo" aria-hidden="true">
+      <div class="reflection-half reflection-left"></div>
+      <div class="reflection-half reflection-right"></div>
+    </div>
+
+  </section>
+
+  <section class="brand-copy">
+
+    <div class="wordmark">
+      <span>AERO</span><strong>SCAN</strong>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <button class="enter-button" id="enterButton" aria-label="Masuk ke AEROSCAN" title="Masuk">
+      ↗
+    </button>
+
+  </section>
+
+</main>
+
+<!-- MAIN WEBSITE -->
+
+<main class="home-page" id="homePage">
+
+  <header class="home-nav">
+
+    <div class="home-brand">
+      <img class="mini-shield" src="https://www.arsenalpics.com/sq/5/andrey-arshavin-emirates-stadium-1778899.jpg.webp" alt="Foto Andrey Arshavin" title="Andrey Arshavin" loading="lazy">
+      <strong>AERO<span>SCAN</span></strong>
+    </div>
+
+    <div class="nav-current">BERANDA</div>
+
+    <button class="back-splash" id="backSplash">
+      ↶ Kembali ke Splash Screen
+    </button>
+
+  </header>
+
+  <div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+
+      <div class="sidebar-label">MENU UTAMA</div>
+
+      <a class="sidebar-link active" href="#home">⌂ Beranda</a>
+      <a class="sidebar-link" href="#monitoring">◉ Pemantauan</a>
+      <a class="sidebar-link" href="#education">▤ Edukasi udara</a>
+      <a class="sidebar-link" href="#simulation">⌁ Simulasi suhu</a>
+      <a class="sidebar-link" href="#health-guide">＋ Panduan kesehatan</a>
+
+      <div class="sidebar-bottom">
+        ● SISTEM AKTIF
+        <small>Open-Meteo API</small>
+      </div>
+
+    </aside>
+
+    <div class="dashboard-content">
+
+      <!-- HERO -->
+
+      <section class="home-hero" id="home">
+
+        <div class="hero-kicker">
+          AIR QUALITY MONITORING SYSTEM
+        </div>
+
+        <h1>KENALI UDARAMU<span>.</span></h1>
+
+        <p>
+          Pantau suhu dan kualitas udara di berbagai kota secara langsung.
+        </p>
+
+        <div class="city-picker-wrap">
+
+          <label for="citySelect">PILIH KOTA</label>
+
+          <select id="citySelect">
+            <option value="tuban">Tuban, Indonesia</option>
+            <option value="malang">Malang, Indonesia</option>
+            <option value="surabaya">Surabaya, Indonesia</option>
+            <option value="jakarta">Jakarta, Indonesia</option>
+            <option value="madrid">Madrid, Spanyol</option>
+            <option value="milan">Milan, Italia</option>
+            <option value="rome">Roma, Italia</option>
+            <option value="turin">Turin, Italia</option>
+            <option value="barcelona">Barcelona, Spanyol</option>
+            <option value="london">London, Inggris</option>
+            <option value="manchester">Manchester, Inggris</option>
+            <option value="liverpool">Liverpool, Inggris</option>
+            <option value="munich">Munich, Jerman</option>
+            <option value="paris">Paris, Prancis</option>
+            <option value="istanbul">Istanbul, Turki</option>
+          </select>
+
+        </div>
+
+        <div class="live-stamp">
+          ● DATA CUACA & KUALITAS UDARA TERKINI
+        </div>
+
+      </section>
+
+      <!-- CITY GALLERY -->
+
+      <section class="city-gallery">
+
+        <div class="section-heading">
+          <div class="section-eyebrow">EXPLORE CITIES</div>
+          <h2>Pilih kota untuk dipantau</h2>
+          <p>
+            Pilih kota untuk melihat informasi cuaca dan kualitas udaranya.
+          </p>
+        </div>
+
+        <div class="city-cards" id="cityCards">
+
+          <button class="city-card active" data-city="tuban">
+            <img src="https://cdn.antaranews.com/cache/730x487/2025/03/29/1000113977.jpg" alt="Foto udara Alun-Alun Tuban setelah revitalisasi, Jawa Timur" title="Alun-Alun Tuban — ANTARA Foto" loading="lazy">
+            <span>Tuban</span>
+          </button>
+
+          <button class="city-card" data-city="malang">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tugu_Kota_Malang_(1).jpg?width=900" alt="Tugu Kota Malang di depan Balai Kota Malang" title="Tugu Kota Malang — Wikimedia Commons" loading="lazy">
+            <span>Malang</span>
+          </button>
+
+          <button class="city-card" data-city="surabaya">
+            <img src="https://www.pelago.com/img/products/ID-Indonesia/surabaya-shore-excursion-for-cruise-passengers/e5e0325d-37a7-4fcb-813e-18eafac93425_surabaya-shore-excursion-for-cruise-passengers.jpg" alt="Tugu Pahlawan di Surabaya, Jawa Timur" title="Tugu Pahlawan Surabaya" loading="lazy">
+            <span>Surabaya</span>
+          </button>
+
+          <button class="city-card" data-city="jakarta">
+            <img src="https://i0.wp.com/www.ekuatorial.com/wp-content/uploads/2020/05/Langit-Jakarta-dari-Gedung-Mahkamah-Agung-Foto-Klen-Putriwara.jpg?fit=1024%2C690&ssl=1" alt="Monumen Nasional dan cakrawala gedung Jakarta" title="Monas dan skyline Jakarta" loading="lazy">
+            <span>Jakarta</span>
+          </button>
+
+          <button class="city-card" data-city="madrid">
+            <img src="https://media.traveler.es/photos/61377056d4923f67e298f03f/4%3A3/w_1256%2Ch_942%2Cc_limit/129362.jpg" alt="Plaza Mayor, landmark bersejarah di Madrid" title="Plaza Mayor Madrid" loading="lazy">
+            <span>Madrid</span>
+          </button>
+
+          <button class="city-card" data-city="milan">
+            <img src="https://cdn-imgix.headout.com/media/images/e5972990989d963818a77eff6866dfa8-Duomo%20Milan%20Entrances%20Side%20Doors.jpg?ar=16%3A9&auto=compress%2Cformat&crop=faces&fit=crop&h=687.6&q=90&w=1222" alt="Katedral Duomo di Piazza del Duomo, Milan" title="Duomo di Milano" loading="lazy">
+            <span>Milan</span>
+          </button>
+
+          <button class="city-card" data-city="rome">
+            <img src="https://cdn-imgix.headout.com/media/images/59d4ef22d864fbdb71574fe03f538195-7148-Rome-EntrytoColosseum-PalatineHill-RomanForum-17.jpg" alt="Colosseum, amfiteater bersejarah di Roma" title="Colosseum Roma" loading="lazy">
+            <span>Roma</span>
+          </button>
+
+          <button class="city-card" data-city="turin">
+            <img src="https://d2vbr83hnyiux1.cloudfront.net/image/975050285728/image_t3e9mfsu3l3adcf01quvejdo42?auto=compress&fit=crop&format=auto&h=800&q=50&w=1200" alt="Mole Antonelliana dan atap kota Turin" title="Mole Antonelliana Turin" loading="lazy">
+            <span>Turin</span>
+          </button>
+
+          <button class="city-card" data-city="barcelona">
+            <img src="https://www.sprachcaffe.com/fileadmin/_processed_/f/2/csm_Nativity_facade_of_Sagrada_Familia_cathedral_in_Barcelona__web-2048__9ce675125c.jpg" alt="Basilika Sagrada Familia di Barcelona" title="Sagrada Familia Barcelona" loading="lazy">
+            <span>Barcelona</span>
+          </button>
+
+          <button class="city-card" data-city="london">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/db/Big_Ben%2C_London_UK.jpg" alt="Big Ben, Menara Elizabeth di Palace of Westminster, London" title="Big Ben, London" loading="lazy">
+            <span>London</span>
+          </button>
+
+          <button class="city-card" data-city="manchester">
+            <img src="https://i.etsystatic.com/34253292/r/il/cea2de/3691387571/il_fullxfull.3691387571_j4p0.jpg" alt="Beetham Tower dan pusat kota Manchester saat senja" title="Beetham Tower Manchester" loading="lazy">
+            <span>Manchester</span>
+          </button>
+
+          <button class="city-card" data-city="liverpool">
+            <img src="https://static.bowdraper.co.uk/gallery/imgs/local/liverpoolliver.jpg" alt="Royal Liver Building di waterfront Liverpool" title="Royal Liver Building Liverpool" loading="lazy">
+            <span>Liverpool</span>
+          </button>
+
+          <button class="city-card" data-city="munich">
+            <img src="https://d3b39vpyptsv01.cloudfront.net/photo/1/2/d8fc077c4da6a197f4380c714136dfa7_l.jpg" alt="New Town Hall di Marienplatz, Munich" title="Neues Rathaus Munich" loading="lazy">
+            <span>Munich</span>
+          </button>
+
+          <button class="city-card" data-city="paris">
+            <img src="https://divany.hu/neon/media/images/GettyImages-1707772828_1.format-jpeg.max-3840x2160.jpg" alt="Menara Eiffel di atas panorama kota Paris" title="Eiffel Tower Paris" loading="lazy">
+            <span>Paris</span>
+          </button>
+
+          <button class="city-card" data-city="istanbul">
+            <img src="https://landmarkevents.org/assets/email/2017/03-06-history-highlight/pano-istanbul.jpg" alt="Masjid Hagia Sophia dan cakrawala bersejarah Istanbul" title="Hagia Sophia Istanbul" loading="lazy">
+            <span>Istanbul</span>
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- MONITORING -->
+
+      <section class="metrics-grid" id="monitoring">
+
+        <article class="metric-card">
+          <div class="metric-icon">°C</div>
+          <div class="metric-copy">
+            <span class="metric-label">SUHU UDARA</span>
+            <strong id="temperatureValue">--°C</strong>
+            <small id="weatherDescription">Mengambil data...</small>
+            <div class="metric-details" aria-label="Rincian kondisi suhu">
+              <span>Kelembapan <b id="humidityValue">--%</b></span>
+              <span>Terasa <b id="feelsLikeValue">--°C</b></span>
+            </div>
+            <p class="metric-explanation">Suhu menunjukkan tingkat panas atau dinginnya udara di lingkungan.</p>
+          </div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-icon">≋</div>
+          <div class="metric-copy">
+            <span class="metric-label">INDEKS KUALITAS UDARA (AQI)</span>
+            <strong id="aqiValue">--</strong>
+            <small id="aqiStatus">Mengambil data...</small>
+            <div class="metric-details" aria-label="Rincian kualitas udara">
+              <span>PM2.5 <b id="homePm25Value">-- µg/m³</b></span>
+              <span>PM10 <b id="homePm10Value">-- µg/m³</b></span>
+            </div>
+            <p class="metric-explanation">AQI menggambarkan tingkat kebersihan udara, sedangkan PM2.5 dan PM10 menunjukkan jumlah partikel halus di udara.</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- EDUCATION -->
+
+      <section class="details-row" id="education">
+
+        <article class="info-panel">
+
+          <div class="section-eyebrow">AEROSCAN / EDUKASI</div>
+          <h2>Apa itu kualitas udara?</h2>
+
+          <p>
+            Kualitas udara menunjukkan kondisi udara berdasarkan kandungan
+            polutan yang terdapat di dalamnya. Informasi ini membantu kita
+            memahami kondisi lingkungan dan menjaga kesehatan.
+          </p>
+
+          <div class="pollutant-list">
+
+            <div>
+              <b>PM2.5</b>
+              <span>Partikel halus berdiameter hingga 2,5 mikrometer.</span>
+            </div>
+
+            <div>
+              <b>PM10</b>
+              <span>Partikel berdiameter hingga 10 mikrometer.</span>
+            </div>
+
+            <div>
+              <b>AQI</b>
+              <span>Indeks untuk menggambarkan tingkat kualitas udara.</span>
+            </div>
+
+          </div>
+
+          <div class="body-response">
+
+            <div class="section-eyebrow">IPA / HOMEOSTASIS</div>
+
+            <h3>
+              Hubungan suhu, keringat, urine, dan hormon ADH
+            </h3>
+
+            <div class="body-response-grid">
+
+              <div class="response-item">
+                <b>Saat udara panas</b>
+                <p>
+                  Tubuh mengeluarkan lebih banyak keringat untuk membantu
+                  menurunkan suhu tubuh. Karena banyak air keluar melalui
+                  keringat, hormon ADH dapat meningkat. Ginjal menyerap
+                  kembali lebih banyak air sehingga urine biasanya lebih
+                  sedikit dan lebih pekat.
+                </p>
+              </div>
+
+              <div class="response-item cold">
+                <b>Saat udara dingin</b>
+                <p>
+                  Keringat biasanya berkurang. Pada kondisi dingin, tubuh
+                  dapat menghasilkan urine lebih banyak (cold diuresis),
+                  antara lain karena pelepasan ADH dapat menurun sehingga
+                  lebih sedikit air diserap kembali oleh ginjal.
+                </p>
+              </div>
+
+            </div>
+
+            <p class="adh-note">
+              <strong>ADH (Antidiuretic Hormone)</strong> adalah hormon
+              yang membantu mengatur keseimbangan air dengan mengendalikan
+              jumlah air yang diserap kembali oleh ginjal.
+            </p>
+
+          </div>
+
+        </article>
+
+        <article class="reading-panel">
+
+          <div class="section-eyebrow">RINGKASAN PEMANTAUAN</div>
+          <h2>Parameter udara</h2>
+
+          <div class="reading-line">
+            <span>PM2.5</span>
+            <strong id="pm25Value">-- µg/m³</strong>
+          </div>
+
+          <div class="reading-line">
+            <span>PM10</span>
+            <strong id="pm10Value">-- µg/m³</strong>
+          </div>
+
+          <div class="reading-line">
+            <span>Kecepatan angin</span>
+            <strong id="windValue">-- km/jam</strong>
+          </div>
+
+          <p class="data-note" id="dataNote">
+            Data akan diperbarui saat kota dipilih.
+          </p>
+
+        </article>
+
+      </section>
+
+      <!-- TEMPERATURE SIMULATOR -->
+
+      <section class="temperature-simulator" id="simulation">
+
+        <div class="section-eyebrow">IPA / SIMULASI HOMEOSTASIS</div>
+
+        <div class="simulator-heading">
+
+          <div>
+            <h2>Bagaimana tubuh merespons perubahan suhu?</h2>
+            <p>
+              Atur suhu lingkungan untuk melihat contoh respons tubuh
+              dalam menjaga keseimbangan air dan suhu.
+            </p>
+          </div>
+
+          <button class="use-live-temperature" id="useLiveTemperature">
+            Gunakan suhu kota saat ini
+          </button>
+
+        </div>
+
+        <div class="simulator-control">
+
+          <div class="simulator-temperature-readout">
+            <span>SUHU LINGKUNGAN SIMULASI</span>
+            <strong id="simTemperatureValue">30°C</strong>
+          </div>
+
+          <input
+            id="temperatureSlider"
+            type="range"
+            min="10"
+            max="45"
+            step="1"
+            value="30"
+          >
+
+          <div class="slider-scale">
+            <span>10°C · Dingin</span>
+            <span>27°C · Hangat</span>
+            <span>45°C · Panas</span>
+          </div>
+
+        </div>
+
+        <div class="simulator-status" id="simulatorStatus">
+          <span class="simulator-status-dot"></span>
+          <strong id="simulatorStatusTitle">Kondisi hangat</strong>
+          <span id="simulatorStatusText">
+            Tubuh mulai menyesuaikan diri terhadap suhu lingkungan.
+          </span>
+        </div>
+
+        <div class="simulator-results">
+
+          <article class="sim-result-card">
+            <div class="sim-result-symbol">≈</div>
+            <div>
+              <span>PRODUKSI KERINGAT</span>
+              <strong id="sweatLevel">Mulai meningkat</strong>
+              <p id="sweatExplanation">
+                Pengeluaran keringat membantu melepaskan panas dari tubuh.
+              </p>
+            </div>
+            <div class="sim-level">
+              <i id="sweatBar"></i>
+            </div>
+          </article>
+
+          <article class="sim-result-card">
+            <div class="sim-result-symbol">H₂O</div>
+            <div>
+              <span>PERAN HORMON ADH</span>
+              <strong id="adhLevel">Dapat meningkat</strong>
+              <p id="adhExplanation">
+                Jika banyak cairan hilang melalui keringat, ADH membantu
+                ginjal menghemat air.
+              </p>
+            </div>
+            <div class="sim-level">
+              <i id="adhBar"></i>
+            </div>
+          </article>
+
+          <article class="sim-result-card">
+            <div class="sim-result-symbol">滴</div>
+            <div>
+              <span>JUMLAH URINE</span>
+              <strong id="urineLevel">Cenderung berkurang</strong>
+              <p id="urineExplanation">
+                Ginjal menyerap kembali lebih banyak air sehingga urine
+                dapat menjadi lebih sedikit dan pekat.
+              </p>
+            </div>
+            <div class="sim-level">
+              <i id="urineBar"></i>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="simulator-disclaimer">
+          Catatan: Simulasi ini merupakan ilustrasi pembelajaran sederhana,
+          bukan prediksi medis. Respons tubuh nyata dipengaruhi kelembapan,
+          aktivitas, pakaian, kondisi kesehatan, asupan cairan, dan faktor
+          lainnya. Suhu lingkungan tidak otomatis sama dengan suhu inti tubuh.
+        </p>
+
+      </section>
+
+      <!-- AQI HEALTH GUIDE -->
+
+      <section class="aqi-guidance" id="health-guide">
+
+        <div class="section-eyebrow">AEROSCAN / PANDUAN KESEHATAN</div>
+
+        <div class="guidance-heading">
+
+          <div>
+            <h2>Apa arti kondisi udara hari ini?</h2>
+            <p id="guidanceSummary">
+              Panduan akan menyesuaikan dengan nilai AQI kota yang dipilih.
+            </p>
+          </div>
+
+          <span class="aqi-category-chip aqi-unavailable" id="aqiCategoryChip">
+            MENUNGGU DATA
+          </span>
+
+        </div>
+
+        <div class="guidance-grid">
+
+          <article class="guidance-card">
+            <h3>Dampak terhadap kesehatan</h3>
+            <p id="healthImpact">
+              Data kualitas udara akan dimuat terlebih dahulu.
+            </p>
+          </article>
+
+          <article class="guidance-card">
+            <h3>Rekomendasi aktivitas</h3>
+            <p id="activityAdvice">
+              Rekomendasi aktivitas akan muncul setelah data AQI tersedia.
+            </p>
+          </article>
+
+        </div>
+
+        <p class="guidance-note">
+          Panduan ini bersifat umum dan menggunakan kategori US AQI.
+          Perhatikan juga kondisi tubuh serta informasi kesehatan setempat.
+        </p>
+
+      </section>
+
+      <footer class="home-footer">
+        <span>AEROSCAN · AIR QUALITY MONITORING</span>
+        <span>FOR A CLEANER TOMORROW ///</span>
+      </footer>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- PREVIEW FOTO KOTA -->
+<div class="photo-lightbox" id="photoLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pratinjau foto kota">
+  <div class="photo-lightbox-backdrop" data-close-lightbox></div>
+  <div class="photo-lightbox-content">
+    <button class="photo-lightbox-close" id="closePhotoLightbox" type="button" aria-label="Tutup foto">×</button>
+    <img id="lightboxImage" src="" alt="">
+    <p id="lightboxCaption"></p>
+  </div>
+</div>
+
+<div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>

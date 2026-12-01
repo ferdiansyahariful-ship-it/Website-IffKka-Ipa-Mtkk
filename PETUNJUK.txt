@@ -1,0 +1,17 @@
+AEROSCAN - REVISI REFLEKSI DAN RINGKASAN BERANDA
+
+Isi folder:
+- index.html
+- style.css
+- script.js
+
+Perubahan terbaru:
+1. Kartu suhu di beranda menampilkan suhu, kondisi cuaca, kelembapan, dan suhu terasa.
+2. Kartu kualitas udara di beranda menampilkan AQI, kategori kualitas udara, PM2.5, dan PM10.
+3. Kedua kartu memiliki penjelasan singkat agar informasi suhu dan kualitas udara lebih seimbang.
+4. Data ringkasan mengikuti kota yang dipilih dan dimuat dari Open-Meteo.
+5. Revisi animasi refleksi dua objek tetap dipertahankan.
+
+Cara menjalankan:
+Buka folder ini di Visual Studio Code, lalu jalankan index.html menggunakan ekstensi Live Server.
+Pastikan koneksi internet aktif agar data Open-Meteo dan gambar eksternal dapat dimuat.
